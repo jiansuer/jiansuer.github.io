@@ -1,0 +1,62 @@
+@page {
+  size: A4;
+  margin: 14mm 17mm 16mm;
+  @bottom-left {
+    content: 'Jiansuer Julaiti   /   Curriculum Vitae';
+    font: 9pt Public, sans-serif;
+    color: #596e81;
+  }
+  @bottom-right {
+    content: counter(page) '  /  ' counter(pages);
+    font: 9pt Public, sans-serif;
+    color: #596e81;
+  }
+}
+* { animation: none !important; transition: none !important; }
+html { print-color-adjust: exact; color: #1d3243; }
+header,.skip,.portrait,.feature,#about::after,#research h2,.switcher,#expand,.cite,
+footer,dialog,.icon,.bio { display: none !important; }
+.wrap { width: 100%; }
+#about { border: 0; background: none; overflow: visible; }
+.profile,.layout,.columns { display: block; padding: 0; }
+main { display: flex; flex-direction: column; }
+#about { order: -2; }
+.layout, #research { display: contents; }
+aside { order: -1; border: 0; padding: 0; margin: 0; display: block; }
+h1,html[lang=zh-CN] h1 { font-size: 26pt; line-height: 1.2; }
+h1 span { font-size: 13pt; }
+.identity { margin-bottom: 4pt; }
+.position,.institution { display: inline; font-size: 10pt; }
+.position::after { content:'   /   '; margin: 0 3pt; }
+.contacts { display: flex; font-size: 9pt; gap: 0; }
+.contacts a { display: inline; }
+.contacts a + a { padding-left: 9pt; margin-left: 9pt; }
+.contacts a:nth-child(2)::after { content: '  ' attr(href); }
+div.panel[hidden],.panel[role] h3.fallback,.fallback { display: block !important; }
+h2, .block h2, aside h2,.fallback,.eyebrow {
+  font: 620 14pt/1.25 var(--serif);
+  text-transform:none; letter-spacing: -.01em;
+  color: var(--ink); border-bottom: .7pt solid #869bad;
+  padding: 0 0 3pt; margin: 12pt 0 6pt; break-after: avoid;
+}
+#work-in-progress .fallback,.panel[role]#work-in-progress .fallback { display: none !important; }
+#working-papers { break-before: page; }
+#working-papers .fallback { margin-top: 0; }
+.paper,.panel .paper[hidden] { display:grid !important; grid-template-columns: 34pt 1fr; gap: 0; padding: 5.3pt 0; border:0; }
+.paper, .entries li, .thesis, .timeline li { break-inside: avoid; }
+.paper h3,.thesis h3,.entries h3,.timeline h3 { font: 600 10.7pt/1.23 var(--serif); letter-spacing: -.012em; margin: 0; }
+.byline,.venue,.venue em,.date,.paper .year,.caption,.thesis p:last-child,.entries p,.timeline p,.timeline .date,.ssrn,.author-role {
+  font-size: 9.4pt; line-height: 1.35; padding: 0; margin: 1.3pt 0 0;
+}
+.venue { margin: 0; }
+.venue em { font-size: 10pt; }
+.status { display: inline; margin: 0 0 0 6pt; }
+.thesis { padding: 0; }
+.thesis p:last-child { max-width: none; line-height: 1.5; margin-top: 4pt; }
+.timeline,.entries,.block,#honors { margin: 0; padding: 0; border: 0; }
+.timeline li,.timeline li:last-child,.entries li,.entries li + li { display: flex; gap: 9pt; align-items:baseline; padding: 3pt 0; margin: 0; border: 0; }
+.timeline li::before,.timeline li::after { display:none; }
+.timeline .date { margin-left:auto; }
+.entries li>div { line-height: 1.2; }
+.columns .entries h3,.columns .entries p,#experience h3,#experience .entries p { display: inline; }
+.columns .entries p::before,#experience .entries p::before { content:'  ·  '; }
