@@ -33,6 +33,7 @@ h1 span { font-size: 13pt; }
 .contacts a + a { padding-left: 9pt; margin-left: 9pt; }
 .contacts a:nth-child(2)::after { content: '  ' attr(href); }
 div.panel[hidden],.panel[role] h3.fallback,.fallback { display: block !important; }
+.panel { border: 0; }
 h2, .block h2, aside h2,.fallback,.eyebrow {
   font: 620 14pt/1.25 var(--serif);
   text-transform:none; letter-spacing: -.01em;
