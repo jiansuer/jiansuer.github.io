@@ -100,6 +100,11 @@ h3 { font-size: 19px; font-weight: 580; line-height: 1.38; letter-spacing: -.017
 h3 a:hover { color: #256591; }
 h3 .icon { width: 15px; height: 15px; margin-left: 3px; color: #587992; vertical-align: -.04em; transition: transform .2s; }
 h3 a:hover .icon { transform: translate(2px,-2px); }
+.original-title {
+  display: block; margin-top: 4px; color: #334f67;
+  font: 550 .9em/1.55 var(--serif); letter-spacing: .01em; text-wrap: balance;
+}
+h3 a:hover .original-title { color: inherit; }
 .byline { font-size: 14px; line-height: 1.65; margin-top: 7px; color: #526477; }
 .byline strong { color: #253d54; font-weight: 630; }
 .author-role { color: var(--muted); font-size: 12px; white-space: nowrap; }

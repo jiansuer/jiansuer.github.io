@@ -43,6 +43,8 @@ h2, .block h2, aside h2,.fallback,.eyebrow {
 #working-papers { break-before: page; }
 #working-papers .fallback { margin-top: 0; }
 .paper,.panel .paper[hidden] { display:grid !important; grid-template-columns: 34pt 1fr; gap: 0; padding: 5.3pt 0; border:0; }
+html[lang=en] #publications .paper { padding-block: 3.9pt; }
+.original-title { font-size: 9.6pt; line-height: 1.25; margin-top: 1.3pt; }
 .paper, .entries li, .thesis, .timeline li { break-inside: avoid; }
 .paper h3,.thesis h3,.entries h3,.timeline h3 { font: 600 10.7pt/1.23 var(--serif); letter-spacing: -.012em; margin: 0; }
 .byline,.venue,.venue em,.date,.paper .year,.caption,.thesis p:last-child,.entries p,.timeline p,.timeline .date,.ssrn,.author-role {
