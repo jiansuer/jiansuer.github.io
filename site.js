@@ -12,6 +12,7 @@ const tabs = all('.switcher a');
 const expand = $('#expand');
 const extra = all('#publications article').slice(5);
 const sections = links.map(link => $(link.hash));
+const desktop = matchMedia('(min-width: 760px)');
 
 // Browsers can ignore download on file: links and replace the open homepage.
 if (location.protocol === 'file:') {
@@ -44,7 +45,9 @@ function setExpanded(open) {
   expand.setAttribute('aria-expanded', String(open));
   expand.querySelector('span').textContent = open ? expand.dataset.less : expand.dataset.more;
 }
+let customExpansion = false;
 expand.addEventListener('click', () => {
+  customExpansion = true;
   const collapse = expand.getAttribute('aria-expanded') === 'true';
   setExpanded(!collapse);
   if (collapse) expand.scrollIntoView({block: 'nearest'});
@@ -65,24 +68,44 @@ function showTab(tab) {
 
 let highlighted = -1;
 function updateNav() {
-  const atBottom = Math.ceil(window.scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
-  // The last two anchors can share the same scroll position on a tall screen.
-  const target = links.findIndex(link => link.hash === location.hash);
-  const nearEnd = target >= 0 && sections[target].getBoundingClientRect().top >= 0;
-  const index = atBottom ? (nearEnd ? target : sections.length - 1) :
-    Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top < 125));
+  const anchor = document.getElementById(location.hash.slice(1));
+  const top = desktop.matches ? 0 : $('header').offsetHeight;
+  const visible = el => {
+    const box = el.getBoundingClientRect();
+    return box.bottom > top && box.top < innerHeight;
+  };
+  // A middle-column heading and a right-column heading can be on screen together.
+  const target = sections.indexOf(anchor);
+  const research = sections.indexOf($('#research'));
+  let index = desktop.matches ? research : 0;
+  if (target > 0 && visible(anchor) && anchor.getBoundingClientRect().top >= top - 2) {
+    index = target;
+  } else if (anchor?.closest('.panel') && visible(anchor)) {
+    index = research;
+  } else {
+    let nearest = -Infinity;
+    sections.forEach((section, i) => {
+      const y = section.getBoundingClientRect().top;
+      if (i && y <= top + 60 && y > nearest && visible(section)) {
+        nearest = y;
+        index = i;
+      }
+    });
+  }
   if (index !== highlighted) {
     if (highlighted >= 0) links[highlighted].removeAttribute('aria-current');
     links[index].setAttribute('aria-current', 'location');
     highlighted = index;
   }
-  const hash = index === 1 || (index === 0 && location.hash === active.hash) ? active.hash : links[index].hash;
+  const article = anchor?.closest('.paper');
+  const hash = article && visible(article) ? '#' + article.id :
+    index === research ? active.hash : links[index].hash;
   if (lang.hash !== hash) lang.href = translated + hash;
 }
 
 function goTab(tab, scroll) {
-  showTab(tab);
   if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+  showTab(tab);
   if (scroll) $('#research').scrollIntoView();
   tab.focus({ preventScroll: true });
 }
@@ -124,7 +147,12 @@ function restoreSection() {
   }
   updateNav();
 }
-setExpanded(false);
+setExpanded(desktop.matches);
+desktop.addEventListener('change', () => {
+  if (!customExpansion) setExpanded(desktop.matches || extra.some(p => p.matches(':target')));
+  setMenu(false);
+  updateNav();
+});
 showTab(tabs[0]);
 restoreSection();
 window.addEventListener('hashchange', restoreSection);
