@@ -11,6 +11,33 @@
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="print.css?v=3" media="print">
+  <style>
+  .impact, .pub-meta { font-variant-numeric: tabular-nums; }
+  .impact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 8px 0;
+    font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--faint); }
+  .impact strong { color: var(--ink); font-weight: 600; font-size: 13px; }
+  .impact b { font: 650 21px/1.1 var(--serif); margin-right: 4px; }
+  .impact .checked { margin-left: auto; }
+  .pub-meta { display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
+  .times-cited { color: var(--link); font-size: 11.5px; line-height: 1.75; }
+  .times-cited b { font-weight: 650; }
+  .times-cited:hover, .times-cited:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  @media screen and (min-width: 585px) {
+    #publications .paper { grid-template-columns: 76px minmax(0,1fr); }
+    :lang(zh-CN) #publications .paper { grid-template-columns: 68px minmax(0,1fr); }
+  }
+  @media screen and (max-width: 584px) {
+    #publications .paper { grid-template-columns: minmax(0,1fr); }
+    .pub-meta { flex-direction: row; align-items: baseline; gap: 12px; margin-bottom: 3px; }
+    .impact { column-gap: 8px; font-size: 11px; }
+    .impact b { font-size: 18px; }
+    .impact strong { font-size: 12px; }
+  }
+  @media print {
+    .impact, .times-cited { display: none; }
+    #publications .paper { grid-template-columns: 49pt 1fr; }
+    .pub-meta .year { font-size: 8.4pt; }
+  }</style>
   <script src="site.js?v=3" defer></script>
 </head>
 <body>
@@ -31,7 +58,7 @@
     <a class="" href="https://orcid.org/0009-0006-5708-8885" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 10v7m3.4-9h1.9c6.5 0 6.1 9 0 9h-1.9z"/><circle cx="8" cy="7.2" r=".48"/></svg><span>ORCID</span></a>
     <a class="" href="https://sites.google.com/view/jiansuerjulaiti/home" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l1.7-1.7a5.7 5.7 0 0 1 8 8L17 15m-3 3-1.7 1.7a5.7 5.7 0 0 1-8-8L7 9m1 7 8-8"/></svg><span>Google Sites</span></a></div>
         <div class="tools">
-          <a class="cv" href="assets/Jiansuer-Julaiti-CV-ZH.pdf?v=5b44c99c60ce4dc7" download title="下载公开简历（PDF）"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>下载</span>简历</a>
+          <a class="cv" href="assets/Jiansuer-Julaiti-CV-ZH.pdf?v=c64a3a9fb9c680bd" download title="下载公开简历（PDF）"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>下载</span>简历</a>
           <a class="lang" lang="en" href="index.html"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.4" ry="9.3"/><path d="M3 12h18"/></svg>EN</a>
           <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
         </div>
@@ -46,26 +73,13 @@
         </div>
         <div class="panel" id="publications">
           <h3 class="fallback">发表论文</h3>
-          <article class="paper" id="gold">
-      <span class="year">2026</span>
-      <div>
-        <h3><a class="" href="https://doi.org/10.1016/j.frl.2025.109189" target="_blank" rel="noopener noreferrer">Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
-        <p class="byline"><strong>Jiansuer Julaiti</strong>, Yujia Li, Ke Song</p>
-        <div class="venue"><p><em lang="en">Finance Research Letters</em>, <span class="issue">88, 109189</span></p>
-        <button class="cite" aria-label="引用 · Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M4 18v-6.4C4 7.1 6.6 4.9 10.2 4l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18zm10 0v-6.4c0-4.5 2.6-6.7 6.2-7.6l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18z"/></svg>引用</button></div>
-        <template class="citation">@article{Julaiti2026gold,
-  author = {Jiansuer Julaiti and Yujia Li and Ke Song},
-  title = {{Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era}},
-  journal = {Finance Research Letters},
-  year = {2026},
-  volume = {88},
-  pages = {109189},
-  doi = {10.1016/j.frl.2025.109189}
-}</template><template class="plain">Jiansuer Julaiti, Yujia Li, Ke Song. Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era. Finance Research Letters, 2026, 88, 109189. https://doi.org/10.1016/j.frl.2025.109189</template>
-      </div>
-    </article>
-<article class="paper" id="green-credit">
-      <span class="year">2026</span>
+          <div class="impact">
+      <strong><b>97</b>次引用</strong>
+      <span>OpenAlex · 已核验 7/9 篇</span>
+      <span class="checked">核验于 2026.12.20</span>
+    </div>
+          <article class="paper" id="green-credit">
+      <span class="pub-meta"><time class="year" datetime="2026-10">2026.10</time><a class="times-cited" href="https://openalex.org/W7220696594" target="_blank" rel="noopener noreferrer">被引 <b>0</b></a></span>
       <div>
         <h3><a class="" href="https://doi.org/10.1016/j.econmod.2026.107883" target="_blank" rel="noopener noreferrer">Promoting the Green Transition through Green Credit and Environmental Policy Coordination: A DSGE Analysis&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
         <p class="byline">Kexin Feng, Junjie Guo, <strong>Jiansuer Julaiti</strong>, Jianjun Li<span class="author-role">共同第一作者</span></p>
@@ -82,8 +96,44 @@
 }</template><template class="plain">Kexin Feng, Junjie Guo, Jiansuer Julaiti, Jianjun Li. Promoting the Green Transition through Green Credit and Environmental Policy Coordination: A DSGE Analysis. Economic Modelling, 2026, 165, 107883. https://doi.org/10.1016/j.econmod.2026.107883</template>
       </div>
     </article>
+<article class="paper" id="gold">
+      <span class="pub-meta"><time class="year" datetime="2026-01">2026.01</time><a class="times-cited" href="https://openalex.org/W4417013859" target="_blank" rel="noopener noreferrer">被引 <b>4</b></a></span>
+      <div>
+        <h3><a class="" href="https://doi.org/10.1016/j.frl.2025.109189" target="_blank" rel="noopener noreferrer">Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <p class="byline"><strong>Jiansuer Julaiti</strong>, Yujia Li, Ke Song</p>
+        <div class="venue"><p><em lang="en">Finance Research Letters</em>, <span class="issue">88, 109189</span></p>
+        <button class="cite" aria-label="引用 · Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M4 18v-6.4C4 7.1 6.6 4.9 10.2 4l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18zm10 0v-6.4c0-4.5 2.6-6.7 6.2-7.6l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18z"/></svg>引用</button></div>
+        <template class="citation">@article{Julaiti2026gold,
+  author = {Jiansuer Julaiti and Yujia Li and Ke Song},
+  title = {{Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era}},
+  journal = {Finance Research Letters},
+  year = {2026},
+  volume = {88},
+  pages = {109189},
+  doi = {10.1016/j.frl.2025.109189}
+}</template><template class="plain">Jiansuer Julaiti, Yujia Li, Ke Song. Gold vs. &quot;Digital Gold&quot;: Bitcoin's Market Positioning in the Trump 2.0 Era. Finance Research Letters, 2026, 88, 109189. https://doi.org/10.1016/j.frl.2025.109189</template>
+      </div>
+    </article>
+<article class="paper" id="bond-market">
+      <span class="pub-meta"><time class="year" datetime="2025-06">2025.06</time><a class="times-cited" href="https://openalex.org/W4408200224" target="_blank" rel="noopener noreferrer">被引 <b>3</b></a></span>
+      <div>
+        <h3><a class="" href="https://doi.org/10.1016/j.eap.2025.03.015" target="_blank" rel="noopener noreferrer">Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <p class="byline">Guangning Tian, Nanxuan Wang, <strong>Jiansuer Julaiti</strong>, Yipeng Li</p>
+        <div class="venue"><p><em lang="en">Economic Analysis and Policy</em>, <span class="issue">86, 636–652</span></p>
+        <button class="cite" aria-label="引用 · Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M4 18v-6.4C4 7.1 6.6 4.9 10.2 4l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18zm10 0v-6.4c0-4.5 2.6-6.7 6.2-7.6l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18z"/></svg>引用</button></div>
+        <template class="citation">@article{Tian2025bondmarket,
+  author = {Guangning Tian and Nanxuan Wang and Jiansuer Julaiti and Yipeng Li},
+  title = {{Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing}},
+  journal = {Economic Analysis and Policy},
+  year = {2025},
+  volume = {86},
+  pages = {636--652},
+  doi = {10.1016/j.eap.2025.03.015}
+}</template><template class="plain">Guangning Tian, Nanxuan Wang, Jiansuer Julaiti, Yipeng Li. Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing. Economic Analysis and Policy, 2025, 86, 636–652. https://doi.org/10.1016/j.eap.2025.03.015</template>
+      </div>
+    </article>
 <article class="paper" id="monetary-policy">
-      <span class="year">2025</span>
+      <span class="pub-meta"><time class="year" datetime="2025-05">2025.05</time></span>
       <div>
         <h3><a class="" href="https://news.cufe.edu.cn/info/1003/62030.htm" target="_blank" rel="noopener noreferrer">货币政策与市场结构：来自龙头企业供应链资金占用的证据&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
         <p class="byline">顾雷雷、王南萱、彭俞超、<strong>简苏尔·居来提</strong></p>
@@ -101,7 +151,7 @@
       </div>
     </article>
 <article class="paper" id="green-horizons">
-      <span class="year">2025</span>
+      <span class="pub-meta"><time class="year" datetime="2025-03">2025.03</time><a class="times-cited" href="https://openalex.org/W4408307760" target="_blank" rel="noopener noreferrer">被引 <b>21</b></a></span>
       <div>
         <h3><a class="" href="https://doi.org/10.1111/jifm.12236" target="_blank" rel="noopener noreferrer">Green Horizons Beyond Borders: The Impact of Capital Market Globalization on ESG Performance Via A-Shares' MSCI Inclusion&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
         <p class="byline">Abuduwali Aibai, <strong>Jiansuer Julaiti</strong>, Tingting Kang, Yuchao Peng<span class="author-role">通讯作者</span></p>
@@ -119,44 +169,8 @@
 }</template><template class="plain">Abuduwali Aibai, Jiansuer Julaiti, Tingting Kang, Yuchao Peng. Green Horizons Beyond Borders: The Impact of Capital Market Globalization on ESG Performance Via A-Shares' MSCI Inclusion. Journal of International Financial Management &amp;amp; Accounting, 2025, 36(3), 562–580. https://doi.org/10.1111/jifm.12236</template>
       </div>
     </article>
-<article class="paper" id="bond-market">
-      <span class="year">2025</span>
-      <div>
-        <h3><a class="" href="https://doi.org/10.1016/j.eap.2025.03.015" target="_blank" rel="noopener noreferrer">Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
-        <p class="byline">Guangning Tian, Nanxuan Wang, <strong>Jiansuer Julaiti</strong>, Yipeng Li</p>
-        <div class="venue"><p><em lang="en">Economic Analysis and Policy</em>, <span class="issue">86, 636–652</span></p>
-        <button class="cite" aria-label="引用 · Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M4 18v-6.4C4 7.1 6.6 4.9 10.2 4l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18zm10 0v-6.4c0-4.5 2.6-6.7 6.2-7.6l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18z"/></svg>引用</button></div>
-        <template class="citation">@article{Tian2025bondmarket,
-  author = {Guangning Tian and Nanxuan Wang and Jiansuer Julaiti and Yipeng Li},
-  title = {{Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing}},
-  journal = {Economic Analysis and Policy},
-  year = {2025},
-  volume = {86},
-  pages = {636--652},
-  doi = {10.1016/j.eap.2025.03.015}
-}</template><template class="plain">Guangning Tian, Nanxuan Wang, Jiansuer Julaiti, Yipeng Li. Bond Market Opening under Trade Conflict: The Role of Foreign Investors in Pricing. Economic Analysis and Policy, 2025, 86, 636–652. https://doi.org/10.1016/j.eap.2025.03.015</template>
-      </div>
-    </article>
-<article class="paper" id="spillovers">
-      <span class="year">2024</span>
-      <div>
-        <h3><a class="" href="https://doi.org/10.1016/j.frl.2023.104950" target="_blank" rel="noopener noreferrer">Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
-        <p class="byline">Jian Liu, <strong>Jiansuer Julaiti</strong>, Shangde Gou<span class="author-role">通讯作者</span></p>
-        <div class="venue"><p><em lang="en">Finance Research Letters</em>, <span class="issue">61, 104950</span></p>
-        <button class="cite" aria-label="引用 · Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M4 18v-6.4C4 7.1 6.6 4.9 10.2 4l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18zm10 0v-6.4c0-4.5 2.6-6.7 6.2-7.6l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18z"/></svg>引用</button></div>
-        <template class="citation">@article{Liu2024spillovers,
-  author = {Jian Liu and Jiansuer Julaiti and Shangde Gou},
-  title = {{Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets}},
-  journal = {Finance Research Letters},
-  year = {2024},
-  volume = {61},
-  pages = {104950},
-  doi = {10.1016/j.frl.2023.104950}
-}</template><template class="plain">Jian Liu, Jiansuer Julaiti, Shangde Gou. Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets. Finance Research Letters, 2024, 61, 104950. https://doi.org/10.1016/j.frl.2023.104950</template>
-      </div>
-    </article>
 <article class="paper" id="luna-ftx">
-      <span class="year">2024</span>
+      <span class="pub-meta"><time class="year" datetime="2024-09">2024.09</time><a class="times-cited" href="https://openalex.org/W4400053856" target="_blank" rel="noopener noreferrer">被引 <b>17</b></a></span>
       <div>
         <h3><a class="" href="https://doi.org/10.1016/j.frl.2024.105750" target="_blank" rel="noopener noreferrer">The Asymmetric Effects of Upside and Downside Risks in Cryptocurrency Markets: Insights from the LUNA and FTX Crises&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
         <p class="byline">Abuduwali Aibai, <strong>Jiansuer Julaiti</strong>, Shangde Gou</p>
@@ -173,8 +187,26 @@
 }</template><template class="plain">Abuduwali Aibai, Jiansuer Julaiti, Shangde Gou. The Asymmetric Effects of Upside and Downside Risks in Cryptocurrency Markets: Insights from the LUNA and FTX Crises. Finance Research Letters, 2024, 67, 105750. https://doi.org/10.1016/j.frl.2024.105750</template>
       </div>
     </article>
+<article class="paper" id="spillovers">
+      <span class="pub-meta"><time class="year" datetime="2024-03">2024.03</time><a class="times-cited" href="https://openalex.org/W4390460441" target="_blank" rel="noopener noreferrer">被引 <b>49</b></a></span>
+      <div>
+        <h3><a class="" href="https://doi.org/10.1016/j.frl.2023.104950" target="_blank" rel="noopener noreferrer">Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <p class="byline">Jian Liu, <strong>Jiansuer Julaiti</strong>, Shangde Gou<span class="author-role">通讯作者</span></p>
+        <div class="venue"><p><em lang="en">Finance Research Letters</em>, <span class="issue">61, 104950</span></p>
+        <button class="cite" aria-label="引用 · Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M4 18v-6.4C4 7.1 6.6 4.9 10.2 4l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18zm10 0v-6.4c0-4.5 2.6-6.7 6.2-7.6l.6 2c-2.5 1-3.7 2.6-3.7 4.9h3.6V18z"/></svg>引用</button></div>
+        <template class="citation">@article{Liu2024spillovers,
+  author = {Jian Liu and Jiansuer Julaiti and Shangde Gou},
+  title = {{Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets}},
+  journal = {Finance Research Letters},
+  year = {2024},
+  volume = {61},
+  pages = {104950},
+  doi = {10.1016/j.frl.2023.104950}
+}</template><template class="plain">Jian Liu, Jiansuer Julaiti, Shangde Gou. Decomposing Interconnectedness: A Study of Cryptocurrency Spillover Effects in Global Financial Markets. Finance Research Letters, 2024, 61, 104950. https://doi.org/10.1016/j.frl.2023.104950</template>
+      </div>
+    </article>
 <article class="paper" id="innovation">
-      <span class="year">2023</span>
+      <span class="pub-meta"><time class="year" datetime="2023-10">2023.10</time></span>
       <div>
         <h3><a class="" href="https://doi.org/10.13502/j.cnki.issn1000-7636.2023.10.006" target="_blank" rel="noopener noreferrer">中国科技创新策源能力综合评价及时空演化特征研究&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
         <p class="byline">程翔、<strong>简苏尔·居来提</strong>、杨宜</p>
@@ -193,7 +225,7 @@
       </div>
     </article>
 <article class="paper" id="smart-contracts">
-      <span class="year">2022</span>
+      <span class="pub-meta"><time class="year" datetime="2022-09">2022.09</time><a class="times-cited" href="https://openalex.org/W4317643008" target="_blank" rel="noopener noreferrer">被引 <b>3</b></a></span>
       <div>
         <h3><a class="" href="https://doi.org/10.1109/iccsie56462.2022.00016" target="_blank" rel="noopener noreferrer">Smart Contract Applications within Blockchain Technology: A Systematic Mapping Study&nbsp;<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
         <p class="byline">Xiang Cheng, <strong>Jiansuer Julaiti</strong></p>
@@ -269,16 +301,16 @@
       </div>
       <section id="activities" class="block">
         <h2>学术会议</h2>
-        <ul class="entries"><li><div><h3>中国经济学年会夏季论坛</h3>
-      <p>应邀参会</p></div><span class="date">2026</span></li><li><div><h3>第三届全球博士生论坛</h3>
-      <p>海报展示（Poster）</p></div><span class="date">2026</span></li><li><div><h3>多重贸易风险下的贸易模式与对策会议（中国社会科学院大学等联合主办）</h3>
-      <p>应邀宣讲</p></div></li></ul>
+        <ul class="entries"><li><div><h3><a class="" href="https://cea.pku-nsd.com/eventSchedule?eventId=47" target="_blank" rel="noopener noreferrer">中国经济学年会夏季论坛 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p>应邀参会</p></div><span class="date">2026.08</span></li><li><div><h3><a class="" href="https://int.cufe.edu.cn/info/1043/3930.htm" target="_blank" rel="noopener noreferrer">第三届全球博士生论坛 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+      <p>海报展示（Poster）</p></div><span class="date">2026.06</span></li><li><div><h3>多重贸易风险下的贸易模式与对策会议（中国社会科学院大学等联合主办）</h3>
+      <p>应邀宣讲</p></div><span class="date">2024.09</span></li></ul>
       </section>
       <section id="honors" class="block">
         <h2>奖项荣誉</h2>
         <ul class="entries"><li><div><h3><a class="" href="https://gs.cufe.edu.cn/info/1076/7326.htm" target="_blank" rel="noopener noreferrer">博士生重点选题支持计划 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
-      <p>一般培育项目 · 中央财经大学</p></div><span class="date">2026</span></li><li><div><h3>最佳海报奖</h3>
-      <p>第三届全球博士生论坛</p></div><span class="date">2026</span></li><li><div><h3>研究生一等学业奖学金</h3>
+      <p>一般培育项目 · 中央财经大学</p></div><span class="date">2026.11</span></li><li><div><h3>最佳海报奖</h3>
+      <p>第三届全球博士生论坛</p></div><span class="date">2026.06</span></li><li><div><h3>研究生一等学业奖学金</h3>
       <p>中央财经大学</p></div></li><li><div><h3>摄影作品征集活动国家一等奖</h3>
       <p>第四届全国大学生网络文化节</p></div><span class="date">2020.10</span></li></ul>
       </section>
